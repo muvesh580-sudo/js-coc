@@ -1,0 +1,1 @@
+console.log("Getting started with event from Chai Aur Code");

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Card</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background-color: #212121;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .card {
+      width: 280px;
+      padding: 30px;
+      text-align: center;
+      background-color: #303030;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    #photo {
+      width: 120px;
+      height: 120px;
+      border: 4px solid #58a6ff;
+      border-radius: 50%;
+    }
+
+    #username {
+      color: #aaa;
+    }
+
+    #followers {
+      color: #58a6ff;
+      font-size: 22px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <img id="photo" src="" alt="GitHub profile photo" />
+
+    <h2 id="name">Loading...</h2>
+
+    <p id="username"></p>
+
+    <p>
+      <span id="followers">0</span> Followers
+    </p>
+  </div>
+
+  <script>
+    const requestUrl = "https://api.github.com/users/muvesh580-sudo";
+
+    const xhr = new XMLHttpRequest();
+
+    xhr.open("GET", requestUrl);
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        const data = JSON.parse(xhr.responseText);
+
+        document.querySelector("#photo").src = data.avatar_url;
+        document.querySelector("#name").innerHTML = data.name || data.login;
+        document.querySelector("#username").innerHTML = "@" + data.login;
+        document.querySelector("#followers").innerHTML = data.followers;
+      }
+    };
+
+    xhr.send();
+  </script>
+</body>
+</html>

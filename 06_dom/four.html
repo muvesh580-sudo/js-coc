@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM | Learning With Chai Aur Code</title>
+</head>
+<body style="background-color: rgb(85, 67, 41); color: rgb(218, 164, 164);">
+     <ul class="Language" >
+     <li>JavaScript</li>
+     </ul>
+</body>
+<script>
+    function addLang(langName){
+        const li= document.createElement('li');
+        li.innerHTML=`${langName}`;
+        document.querySelector(".Language").
+        appendChild(li);
+    }
+    addLang("JAVA");
+    addLang("python")
+
+// ++++++++++++++++ Optimised way of above +++++++++++++++++++++++++++++++
+
+    function optiWay(addLang){
+        const li=document.createElement(li);
+        li.appendChild(document.querySelector('.Language'))
+    }
+    addLang('goLang')
+    addLang('typeScript')
+
+      //Edit
+    const secondLang = document.querySelector("li:nth-child(2)")
+    console.log(secondLang);
+    //secondLang.innerHTML = "Mojo"
+    const newli = document.createElement('li')
+    newli.textContent = "Mojo"
+    secondLang.replaceWith(newli)
+
+    //edit
+    const firstLang = document.querySelector("li:first-child")
+    firstLang.outerHTML = '<li>TypeScript</li>'
+
+    //remove
+    const lastLang = document.querySelector('li:last-child')
+    lastLang.remove()
+</script>
+</html>
